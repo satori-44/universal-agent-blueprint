@@ -8,6 +8,7 @@ UAB is a **build system and reusable skill for coding agents**. Give it to a cod
 
 - A portable agent architecture and explicit contracts.
 - A complete agentic execution loop, planning, tools, skills, memory, and retrieval.
+- Mandatory first-principles thinking across every agent role, with evidence-based decisions and role-specific evaluation.
 - Isolated agent workspaces and knowledge boundaries.
 - Configurable autonomy, permissions, and human approval.
 - A progressive-disclosure skill for coding agents.
