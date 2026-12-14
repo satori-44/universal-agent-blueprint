@@ -1,0 +1,93 @@
+schema_version: "1"
+last_reviewed: "2026-12-15"
+status: "candidate-shortlist-not-compatibility-certification"
+notes:
+  - "Verify current releases, licenses, security advisories, and runtime support before adoption."
+  - "Compatibility depends on exact versions and target environment."
+candidates:
+  agent_runtimes:
+    - id: openai-agents-sdk
+      languages: [python, typescript]
+      use_cases: [tool-calling, handoffs, guardrails, tracing]
+      official: https://developers.openai.com/api/docs/guides/agents/sdk
+    - id: pydantic-ai
+      languages: [python]
+      use_cases: [typed-agents, structured-output, dependency-injection]
+      official: https://ai.pydantic.dev/
+    - id: langgraph
+      languages: [python, typescript]
+      use_cases: [stateful-workflows, durable-execution, human-in-loop]
+      official: https://docs.langchain.com/oss/python/langgraph/overview
+    - id: google-adk
+      languages: [python, typescript, java]
+      use_cases: [agent-development, multi-agent]
+      official: https://google.github.io/adk-docs/
+    - id: mastra
+      languages: [typescript]
+      use_cases: [typescript-agent-applications]
+      official: https://mastra.ai/docs
+    - id: microsoft-agent-framework
+      languages: [python, dotnet]
+      use_cases: [enterprise-agent-workflows]
+      official: https://learn.microsoft.com/en-us/agent-framework/
+  protocols:
+    - id: mcp
+      use_cases: [tool-and-resource-interoperability]
+      official: https://modelcontextprotocol.io/
+    - id: a2a
+      use_cases: [agent-to-agent-interoperability]
+      official: https://a2a-protocol.org/
+  retrieval:
+    - id: llamaindex
+      use_cases: [data-connectors,-rag, retrieval]
+      official: https://docs.llamaindex.ai/
+    - id: qdrant
+      use_cases: [vector-search]
+      official: https://qdrant.tech/documentation/
+    - id: pgvector
+      use_cases: [vector-search-in-postgresql]
+      official: https://github.com/pgvector/pgvector
+  memory:
+    - id: mem0
+      use_cases: [persistent-agent-memory]
+      official: https://docs.mem0.ai/
+    - id: letta
+      use_cases: [stateful-agent-memory]
+      official: https://docs.letta.com/
+    - id: graphiti
+      use_cases: [temporal-knowledge-graph-memory]
+      official: https://github.com/getzep/graphiti
+  evaluation_observability:
+    - id: langfuse
+      use_cases: [tracing, evaluation, prompt-management]
+      official: https://langfuse.com/docs
+    - id: arize-phoenix
+      use_cases: [tracing, evaluation]
+      official: https://arize.com/docs/phoenix
+    - id: promptfoo
+      use_cases: [prompt-and-agent-evaluation, red-teaming]
+      official: https://www.promptfoo.dev/docs/
+    - id: deepeval
+      use_cases: [llm-evaluation]
+      official: https://docs.confident-ai.com/
+  data_and_execution:
+    - id: duckdb
+      use_cases: [embedded-analytics, sql]
+      official: https://duckdb.org/docs/
+    - id: polars
+      use_cases: [dataframes, analytics]
+      official: https://docs.pola.rs/
+    - id: playwright
+      use_cases: [browser-automation, end-to-end-testing]
+      official: https://playwright.dev/docs/intro
+  engineering:
+    - id: serena
+      use_cases: [semantic-code-navigation, editing]
+      official: https://github.com/oraios/serena
+  visualization:
+    - id: matplotlib
+      use_cases: [scientific-plotting]
+      official: https://matplotlib.org/stable/
+    - id: plotly
+      use_cases: [interactive-visualization]
+      official: https://plotly.com/python/
