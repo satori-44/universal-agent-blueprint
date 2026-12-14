@@ -1,0 +1,193 @@
+schema_version: "1"
+registry_policy: "Discovery shortlist only; verify before implementation."
+tool_categories:
+  - agent_runtime
+  - model_provider
+  - web_search
+  - browser_automation
+  - computer_use
+  - code_execution
+  - filesystem
+  - mcp_server
+  - a2a_transport
+  - rag_framework
+  - vector_store
+  - graph_store
+  - memory
+  - data_analysis
+  - visualization
+  - workflow_orchestration
+  - queue
+  - evaluation
+  - observability
+  - security_policy
+  - deployment
+entries:
+  - id: openai-agents-sdk
+    category: agent_runtime
+    languages: [python, typescript]
+    capabilities: [agent-loop, tools, handoffs, guardrails, sessions, tracing, human-approval]
+    official: https://developers.openai.com/api/docs/guides/agents/sdk
+    selection_notes: "Consider when its provider ecosystem and SDK model fit. Keep application-owned tools, storage, and approval policy explicit."
+    verification: "verify-current-version-license-and-provider-constraints"
+  - id: pydantic-ai
+    category: agent_runtime
+    languages: [python]
+    capabilities: [typed-tools, structured-output, dependency-injection, provider-portability]
+    official: https://ai.pydantic.dev/
+    selection_notes: "Strong candidate for typed Python agents and composable toolsets."
+    verification: "verify-current-version-license-and-provider-constraints"
+  - id: langgraph
+    category: agent_runtime
+    languages: [python, typescript]
+    capabilities: [stateful-graphs, checkpoints, human-in-loop, durable-workflows]
+    official: https://docs.langchain.com/oss/python/langgraph/overview
+    selection_notes: "Consider for explicit stateful, branching, long-running workflows; assess complexity."
+    verification: "verify-current-version-license-and-deployment-model"
+  - id: google-adk
+    category: agent_runtime
+    languages: [python, typescript, java]
+    capabilities: [agent-development, orchestration, multi-agent]
+    official: https://google.github.io/adk-docs/
+    selection_notes: "Evaluate provider and deployment fit; do not assume vendor neutrality from framework abstraction."
+    verification: "verify-current-version-license-and-provider-constraints"
+  - id: mastra
+    category: agent_runtime
+    languages: [typescript]
+    capabilities: [agent-applications, workflows, tools]
+    official: https://mastra.ai/docs
+    selection_notes: "Candidate for TypeScript-first applications."
+    verification: "verify-current-version-license-and-runtime-compatibility"
+  - id: microsoft-agent-framework
+    category: agent_runtime
+    languages: [python, dotnet]
+    capabilities: [agent-orchestration, workflows, enterprise-integrations]
+    official: https://learn.microsoft.com/en-us/agent-framework/
+    selection_notes: "Evaluate maturity, release status, and target ecosystem before adoption."
+    verification: "verify-current-version-license-and-runtime-compatibility"
+  - id: mcp
+    category: protocol
+    languages: [multi]
+    capabilities: [tool-and-resource-interoperability]
+    official: https://modelcontextprotocol.io/
+    selection_notes: "Use when standardizing connections to tools/resources. Review each server's trust and permissions."
+    verification: "verify-protocol-version-and-server-security"
+  - id: a2a
+    category: protocol
+    languages: [multi]
+    capabilities: [agent-discovery, task-delegation, agent-messaging]
+    official: https://a2a-protocol.org/
+    selection_notes: "Use only when independent agents need interoperable task exchange."
+    verification: "verify-protocol-version-and-peer-authentication"
+  - id: llamaindex
+    category: rag_framework
+    languages: [python, typescript]
+    capabilities: [connectors, ingestion, indexing, retrieval]
+    official: https://docs.llamaindex.ai/
+    selection_notes: "Candidate for data-heavy RAG; compare with simpler native retrieval and other frameworks."
+    verification: "verify-current-version-license-and-data-connectors"
+  - id: qdrant
+    category: vector_store
+    languages: [multi]
+    capabilities: [vector-search, filtering]
+    official: https://qdrant.tech/documentation/
+    selection_notes: "Use when a dedicated vector store is justified; compare managed and self-hosted operations."
+    verification: "verify-current-version-license-and-deployment-model"
+  - id: pgvector
+    category: vector_store
+    languages: [sql]
+    capabilities: [postgres-vector-search]
+    official: https://github.com/pgvector/pgvector
+    selection_notes: "Good candidate when PostgreSQL already exists and workload fits."
+    verification: "verify-current-version-license-and-postgresql-compatibility"
+  - id: mem0
+    category: memory
+    languages: [python, typescript]
+    capabilities: [persistent-memory]
+    official: https://docs.mem0.ai/
+    selection_notes: "Evaluate memory extraction quality, data governance, hosting, and cost."
+    verification: "verify-current-version-license-and-data-policy"
+  - id: letta
+    category: memory
+    languages: [python]
+    capabilities: [stateful-agent-memory, agent-managed-context]
+    official: https://docs.letta.com/
+    selection_notes: "Consider for agent-managed persistent state; test lifecycle and deployment fit."
+    verification: "verify-current-version-license-and-deployment-model"
+  - id: graphiti
+    category: memory
+    languages: [python]
+    capabilities: [temporal-knowledge-graph, entity-relations]
+    official: https://github.com/getzep/graphiti
+    selection_notes: "Consider when temporal relationships and graph queries are important."
+    verification: "verify-current-version-license-and-database-requirements"
+  - id: langfuse
+    category: observability_evaluation
+    languages: [multi]
+    capabilities: [tracing, prompt-management, evaluation]
+    official: https://langfuse.com/docs
+    selection_notes: "Candidate for traces and evaluation; review self-hosting, data handling, and pricing."
+    verification: "verify-current-version-license-and-hosting"
+  - id: arize-phoenix
+    category: observability_evaluation
+    languages: [python, multi]
+    capabilities: [tracing, evaluation, dataset-experiments]
+    official: https://arize.com/docs/phoenix
+    selection_notes: "Candidate for LLM tracing and evaluation workflows."
+    verification: "verify-current-version-license-and-hosting"
+  - id: promptfoo
+    category: evaluation_security
+    languages: [typescript, multi]
+    capabilities: [prompt-evaluation, red-teaming, regression]
+    official: https://www.promptfoo.dev/docs/
+    selection_notes: "Candidate for repeatable prompt/agent evals and security probes."
+    verification: "verify-current-version-license-and-cli-compatibility"
+  - id: deepeval
+    category: evaluation
+    languages: [python]
+    capabilities: [llm-evaluation, test-cases, metrics]
+    official: https://docs.confident-ai.com/
+    selection_notes: "Candidate for Python-oriented LLM evaluation; inspect metric assumptions."
+    verification: "verify-current-version-license-and-service-dependencies"
+  - id: playwright
+    category: browser_automation
+    languages: [typescript, python, java, dotnet]
+    capabilities: [browser-control, web-testing]
+    official: https://playwright.dev/docs/intro
+    selection_notes: "Use for deterministic browser automation and testing; browser actions still require policy controls."
+    verification: "verify-current-version-browser-support-and-license"
+  - id: serena
+    category: engineering_tool
+    languages: [multi]
+    capabilities: [semantic-code-navigation, symbol-aware-editing]
+    official: https://github.com/oraios/serena
+    selection_notes: "Candidate coding-agent capability; inspect supported languages and integration maturity."
+    verification: "verify-current-repository-license-and-maintenance"
+  - id: duckdb
+    category: data_analysis
+    languages: [python, typescript, multi]
+    capabilities: [embedded-analytics, sql, local-data]
+    official: https://duckdb.org/docs/
+    selection_notes: "Candidate for local analytical workloads."
+    verification: "verify-current-version-license-and-extension-security"
+  - id: polars
+    category: data_analysis
+    languages: [python, rust]
+    capabilities: [columnar-dataframes, analytics]
+    official: https://docs.pola.rs/
+    selection_notes: "Candidate for fast dataframe workloads; benchmark representative data."
+    verification: "verify-current-version-license-and-runtime-compatibility"
+  - id: matplotlib
+    category: visualization
+    languages: [python]
+    capabilities: [scientific-plotting, static-figures]
+    official: https://matplotlib.org/stable/
+    selection_notes: "Reliable general scientific plotting; add domain-specific validation."
+    verification: "verify-current-version-license-and-backend-support"
+  - id: plotly
+    category: visualization
+    languages: [python, typescript]
+    capabilities: [interactive-charts, dashboards]
+    official: https://plotly.com/python/
+    selection_notes: "Candidate for interactive visualizations; assess export and licensing needs."
+    verification: "verify-current-version-license-and-export-dependencies"
