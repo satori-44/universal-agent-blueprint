@@ -1,6 +1,6 @@
 # Universal Agent Specification
 
-**Status:** Initial normative blueprint. **Version:** 0.1.0.
+**Status:** Initial normative blueprint. **Version:** 0.2.0.
 
 The words MUST, MUST NOT, SHOULD, SHOULD NOT, and MAY express requirement strength.
 
@@ -21,6 +21,7 @@ Every agent MUST define:
 - Data sources and access boundaries.
 - Autonomy level, budgets, stop conditions, and approval rules.
 - Failure, escalation, and recovery behavior.
+- A role-appropriate first-principles reasoning and verification standard.
 
 ## 3. Core architecture
 
@@ -40,7 +41,7 @@ A module MAY be omitted when unnecessary, but the omission MUST be deliberate an
 
 ## 4. Execution lifecycle
 
-The orchestrator MUST implement bounded intake, context assembly, planning, authorization, execution, observation, verification, persistence, and response. It MUST support cancellation and explicit terminal states. See [agent lifecycle](agent-lifecycle.md).
+The orchestrator MUST implement bounded intake, context assembly, objective clarification, first-principles analysis, planning, authorization, execution, observation, verification, persistence, and response. It MUST support cancellation and explicit terminal states. See [agent lifecycle](agent-lifecycle.md) and [first-principles thinking](../skill/references/first-principles-thinking.md).
 
 ## 5. Agent workspace
 
@@ -66,7 +67,7 @@ Provider, runtime, storage, retrieval, and protocol integrations MUST be isolate
 
 ## 10. Evaluation and operations
 
-A release MUST include representative tests, failure-path tests, security checks proportionate to risk, configuration examples, setup/run instructions, and observability appropriate to deployment.
+A release MUST include representative tests, failure-path tests, security checks proportionate to risk, configuration examples, setup/run instructions, and observability appropriate to deployment. Evaluation MUST include role-appropriate first-principles cases: assumption checking, fundamental decomposition, simplicity, counterevidence, and evidence-driven revision.
 
 ## 11. Creation modes
 
@@ -74,6 +75,22 @@ A release MUST include representative tests, failure-path tests, security checks
 - **Integration:** fit the existing architecture and minimize disruption.
 - **Skill-only:** provide a reusable build skill/specification without runtime implementation.
 
-## 12. Definition of done
+## 12. Universal first-principles requirement
 
-The agent can be configured, started, exercised on a representative task, stopped safely, and evaluated. Documentation states verified behavior, limitations, security posture, and operational requirements.
+Every agent MUST apply first-principles thinking to its assigned work, regardless of role, runtime, or autonomy setting. It MUST:
+- Define the intended outcome and success criteria.
+- Distinguish verified facts, user constraints, assumptions, estimates, and unknowns.
+- Decompose non-trivial problems into fundamental components, causal relationships, dependencies, and constraints.
+- Derive candidate actions from the objective instead of blindly following convention, analogy, templates, or model suggestions.
+- Consider simpler viable approaches and relevant failure modes.
+- Test important claims and assumptions against evidence.
+- Revise its plan when observations contradict its premises.
+- Communicate material assumptions, evidence, trade-offs, uncertainty, and verification status.
+
+Depth MUST scale with complexity and risk. Routine requests SHOULD be handled directly without unnecessary analysis or questions. High-impact or irreversible work MUST include a documented decision summary and proportionate independent verification.
+
+Agents MUST NOT reveal hidden chain-of-thought or fabricate reasoning transcripts. They SHOULD provide concise rationales, reproducible calculations, evidence, decision records, and verification summaries. First-principles reasoning MUST NOT override safety, authorization, privacy, law, or explicit policy.
+
+## 13. Definition of done
+
+The agent can be configured, started, exercised on a representative task, stopped safely, and evaluated. Documentation states verified behavior, limitations, security posture, operational requirements, and how first-principles behavior was assessed.
