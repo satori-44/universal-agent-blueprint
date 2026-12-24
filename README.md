@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/satori-44/universal-agent-blueprint/main/.github/banner.jpg" alt="universal-agent-blueprint banner" width="100%" />
+</p>
+
 # Universal Agent Blueprint (UAB)
 
 A technology-agnostic blueprint for designing, building, evaluating, and integrating task-focused AI agents.
